@@ -1,0 +1,22 @@
+# Traefik dynamic configuration
+# Mount this file into the traefik container and point your static config's
+# file provider at it (or the directory containing it), e.g.:
+#   providers:
+#     file:
+#       filename: /etc/traefik/dynamic.yml
+#       watch: true
+
+http:
+  routers:
+    uptime-kuma-router:
+      rule: "Host(`up.example.com`)"   # <-- adjust to your real hostname(s)
+      entryPoints:
+        - https
+      service: uptime-kuma-service
+      tls: {}
+
+  services:
+    uptime-kuma-service:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:13001"
