@@ -13,10 +13,10 @@ http:
       entryPoints:
         - https
       service: uptime-kuma-service
-      tls: {}
+        #      tls: {}
 
   services:
     uptime-kuma-service:
       loadBalancer:
         servers:
-          - url: "http://127.0.0.1:13001"
+          - url: "http://uptime-kuma:3001"
